@@ -1,0 +1,15 @@
+Boundary,Source,Destination,Protocol/Port,Action,Inspection / notes
+Internet to DMZ,Internet,Public WAF/reverse proxy,TCP/443,ALLOW,Stateful NGFW; WAF/application-layer filtering; log
+Internet to DMZ,Internet,Mail gateway,TCP/25,ALLOW if mail hosted,Stateful NGFW; SMTP filtering; log
+Internet to DMZ,Internet,Any other DMZ host/port,Any,DENY,Default deny; log
+DMZ to on-prem app,Named reverse proxy IPs,Approved app servers,TCP/8443,ALLOW,Stateful; application protocol validation; log
+DMZ to internal,DMZ,User/database/management subnets,Any,DENY,No direct route; alert on attempts
+User to app,User subnet,Approved app service,TCP/443,ALLOW,Identity-aware; stateful; log
+User to database,User subnet,Database subnet,Any,DENY,Only app service identity can access DB
+App to database,Approved app server/security group,Database host,TCP/5432 (example),ALLOW,Stateful; DB audit; adapt to selected DB
+On-prem to cloud,Approved on-prem CIDRs,Approved cloud private CIDRs,Required service ports only,ALLOW over IPsec/private link,Route filtering; encryption; flow logs
+Cloud ingress to app,Cloud load balancer,Private app subnet,TCP/8443,ALLOW,Cloud WAF; security groups/NACLs; log
+Cloud public to data,Internet/public subnet,Cloud data subnet,Any,DENY,No public database ingress
+Cloud app to data,App security group,Database security group,DB port only,ALLOW,Stateful security groups; DB audit
+Admin to management,Hardened admin endpoint via VPN/bastion,Management subnet,SSH/ RDP as required,ALLOW with MFA/JIT,Session recording; privileged logs
+Any to firewall management,Non-management zones,Firewall management interface,Any,DENY,Management plane restricted to management subnet

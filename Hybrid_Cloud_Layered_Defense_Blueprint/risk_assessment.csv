@@ -1,0 +1,8 @@
+Threat,Likelihood,Impact,Risk level,Mitigation
+Phishing credential stealer,High,High,Critical,Email gateway; SPF/DKIM/DMARC; URL and attachment analysis; EDR; MFA
+Public web application exploit,Medium,High,High,WAF; NGFW; reverse proxy isolation; patching; NIPS
+Ransomware lateral movement,Medium,Critical,High,EDR isolation; segmentation; least privilege; application control; immutable backups
+Stolen VPN/admin credentials,Medium,Critical,High,MFA; bastion/JIT; least privilege; VPN and cloud audit monitoring
+DMZ-to-database lateral movement,Low-Medium,Critical,High,Deny-by-default boundary; app-only allow-list; NIDS; isolated DB subnet
+Zero-day email attachment,Medium,High,High,Isolated sandbox; behavioral EDR; quarantine; IOC distribution
+Cloud database exposure from misconfiguration,Medium,Critical,High,Private data subnet; restrictive SG/NACL; config monitoring; VPC flow logs

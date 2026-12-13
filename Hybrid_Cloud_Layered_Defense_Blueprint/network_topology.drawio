@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net" modified="2026-12-14T00:00:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram id="hybrid-defense" name="Hybrid Cloud Defense">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="internet" value="INTERNET&#xa;Untrusted users / threats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="360" width="150" height="70" as="geometry"/></mxCell>
+        <mxCell id="edge" value="Edge NGFW / NIPS&#xa;Stateful + app filtering" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="240" y="350" width="180" height="90" as="geometry"/></mxCell>
+        <mxCell id="dmz" value="DMZ 172.16.10.0/24&#xa;WAF / Reverse Proxy&#xa;Mail Gateway" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="490" y="120" width="280" height="210" as="geometry"/></mxCell>
+        <mxCell id="onprem" value="ON-PREMISES TRUST ZONES" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="490" y="390" width="510" height="400" as="geometry"/></mxCell>
+        <mxCell id="users" value="User LAN&#xa;10.10.10.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="onprem"><mxGeometry x="25" y="60" width="200" height="65" as="geometry"/></mxCell>
+        <mxCell id="apps" value="App subnet&#xa;10.10.20.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="onprem"><mxGeometry x="275" y="60" width="200" height="65" as="geometry"/></mxCell>
+        <mxCell id="db" value="Database subnet&#xa;10.10.30.0/24&#xa;No public route" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="onprem"><mxGeometry x="275" y="180" width="200" height="75" as="geometry"/></mxCell>
+        <mxCell id="mgmt" value="Management subnet&#xa;10.10.40.0/24&#xa;Bastion / SIEM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="onprem"><mxGeometry x="25" y="180" width="200" height="75" as="geometry"/></mxCell>
+        <mxCell id="seg" value="Internal segmentation firewall&#xa;Default deny between zones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="onprem"><mxGeometry x="140" y="300" width="230" height="65" as="geometry"/></mxCell>
+        <mxCell id="cloud" value="CLOUD VPC" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1110" y="260" width="430" height="430" as="geometry"/></mxCell>
+        <mxCell id="ingress" value="Public ingress subnet&#xa;10.20.10.0/24&#xa;Cloud WAF / Load Balancer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="cloud"><mxGeometry x="25" y="55" width="370" height="75" as="geometry"/></mxCell>
+        <mxCell id="capp" value="Private app subnet&#xa;10.20.20.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="cloud"><mxGeometry x="25" y="165" width="175" height="75" as="geometry"/></mxCell>
+        <mxCell id="cdata" value="Private data subnet&#xa;10.20.30.0/24&#xa;No public ingress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="cloud"><mxGeometry x="220" y="165" width="175" height="75" as="geometry"/></mxCell>
+        <mxCell id="cloudmon" value="Cloud logs / flow logs&#xa;Workload protection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="cloud"><mxGeometry x="105" y="285" width="220" height="65" as="geometry"/></mxCell>
+        <mxCell id="vpn" value="Encrypted IPsec VPN / Private Link&#xa;Route allow-list + hybrid IDS sensor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="850" y="430" width="210" height="95" as="geometry"/></mxCell>
+        <mxCell id="nids" value="Passive NIDS sensor&#xa;DMZ ↔ internal boundary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="800" y="145" width="210" height="75" as="geometry"/></mxCell>
+        <mxCell id="siem" value="Central SIEM + EDR console&#xa;Firewall / WAF / IDS / cloud logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1110" y="80" width="300" height="85" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="internet" target="edge"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="443 / 25 only" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="edge" target="dmz"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="Proxy → app only" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="dmz" target="onprem"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="Encrypted + allow-listed" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="onprem" target="vpn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="Private routes only" style="endArrow=block;html=1;rounded=0;" edge="1" parent="1" source="vpn" target="cloud"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="Telemetry" style="dashed=1;endArrow=open;html=1;" edge="1" parent="1" source="edge" target="siem"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="Telemetry" style="dashed=1;endArrow=open;html=1;" edge="1" parent="1" source="cloud" target="siem"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="TAP / SPAN" style="dashed=1;endArrow=open;html=1;" edge="1" parent="1" source="dmz" target="nids"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
